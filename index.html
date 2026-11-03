@@ -95,6 +95,66 @@
     .bar-track { flex:1; background:#f0f0f0; border-radius:4px; height:8px; }
     .bar-fill  { height:8px; border-radius:4px; background:#1a1a1a; }
     .bar-val   { font-size:12px; color:#666; width:78px; text-align:right; flex-shrink:0; }
+    /* ── Análisis: filtros y gráficos ── */
+    .ana-chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .ana-chip { font-size:13px; font-family:inherit; padding:6px 12px; border-radius:20px; border:1px solid #ddd; background:#fff; color:#555; cursor:pointer; }
+    .ana-chip.active { background:#1a1a1a; border-color:#1a1a1a; color:#fff; }
+    .ana-chip .ti { font-size:13px; vertical-align:-1px; margin-left:3px; }
+    .ana-lbl { font-size:12px; color:#666; margin-bottom:4px; }
+    .ana-filtros { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+    .ms-btn { width:100%; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:14px; font-family:inherit; text-align:left; border:1px solid #ddd; border-radius:8px; padding:9px 12px; background:#fafafa; color:#1a1a1a; cursor:pointer; }
+    .ms-btn span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ms-btn.con-filtro { border-color:#1a1a1a; background:#fff; font-weight:600; }
+    .ms-panel { position:absolute; left:0; right:0; z-index:30; margin-top:4px; background:#fff; border:1px solid #ddd; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.12); padding:8px; }
+    .ms-lista { max-height:280px; overflow-y:auto; margin-top:6px; }
+    .ms-opt { width:100%; display:flex; align-items:center; gap:8px; font-size:14px; font-family:inherit; text-align:left; padding:8px; min-height:36px; border:0; border-radius:6px; background:none; color:#1a1a1a; cursor:pointer; }
+    .ms-opt:hover { background:#f5f5f5; }
+    .ms-opt .ti { width:16px; flex-shrink:0; visibility:hidden; }
+    .ms-opt.sel { font-weight:600; }
+    .ms-opt.sel .ti { visibility:visible; }
+    .ms-sub { font-size:11px; color:#999; font-weight:400; margin-left:auto; white-space:nowrap; }
+    .mes-anio { margin-bottom:10px; }
+    .mes-anio-btn { font-size:13px; font-weight:600; font-family:inherit; border:0; background:none; color:#1a1a1a; padding:4px 2px; cursor:pointer; }
+    .mes-grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:4px; }
+    .mes-btn { font-size:13px; font-family:inherit; padding:8px 0; border:1px solid #eee; border-radius:6px; background:#fff; color:#1a1a1a; cursor:pointer; }
+    .mes-btn.vacio { color:#aaa; }
+    .mes-btn.sel { background:#1a1a1a; border-color:#1a1a1a; color:#fff; }
+    .mes-btn:disabled { background:#fafafa; color:#ddd; border-color:#f5f5f5; cursor:default; }
+    .ana-kpis { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .ana-kpis .metric { padding:12px 8px; }
+    .ana-kpis .metric-value { font-size:17px; font-variant-numeric:tabular-nums; }
+    .ana-delta { font-size:12px; color:#888; margin-top:3px; min-height:15px; }
+    .ana-delta.sube { color:#15803d; }
+    .ana-delta.baja { color:#dc2626; }
+    .ana-nota { font-size:12px; color:#888; margin-top:10px; line-height:1.45; }
+    .ana-dest { display:flex; justify-content:space-between; gap:12px; font-size:13px; padding:7px 0; border-top:1px solid #f0f0f0; }
+    .ana-dest span:first-child { color:#888; flex-shrink:0; }
+    .ana-dest span:last-child { text-align:right; }
+    .ana-rank { display:block; width:100%; font-family:inherit; text-align:left; background:none; border:0; border-radius:6px; padding:6px 4px; color:#1a1a1a; cursor:pointer; }
+    .ana-rank:hover { background:#f7f7f7; }
+    .ana-rank-top { display:flex; justify-content:space-between; gap:12px; font-size:13px; margin-bottom:5px; }
+    .ana-rank-val { color:#666; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .ana-rank.sel .ana-rank-nom { font-weight:600; }
+    .ana-rank .bar-track { height:8px; }
+    .ana-lista-row { display:flex; justify-content:space-between; gap:12px; font-size:13px; padding:7px 0; border-top:1px solid #f0f0f0; }
+    .ana-lista-row span:last-child { color:#888; white-space:nowrap; }
+    .ana-chart-scroll { overflow-x:auto; padding-top:8px; }
+    .ana-chart { position:relative; display:flex; align-items:stretch; height:190px; padding:0 0 22px 62px; }
+    .ana-grid { position:absolute; left:62px; right:0; border-top:1px solid #eee; }
+    .ana-grid.base { border-top-color:#bbb; }
+    .ana-grid-lbl { position:absolute; left:0; width:56px; text-align:right; font-size:11px; color:#999; transform:translateY(-50%); font-variant-numeric:tabular-nums; }
+    .ana-col { position:relative; flex:1 1 0; min-width:9px; display:flex; align-items:flex-end; justify-content:center; outline:none; }
+    .ana-col:hover, .ana-col:focus { background:#f5f5f5; }
+    .ana-col-bar { width:min(70%, 28px); min-height:0; background:#1a1a1a; border-radius:4px 4px 0 0; }
+    .ana-col-lbl { position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:5px; font-size:11px; color:#888; white-space:nowrap; }
+    #ana-tip { position:fixed; z-index:50; pointer-events:none; background:#1a1a1a; color:#fff; border-radius:8px; padding:7px 10px; font-size:12px; line-height:1.4; box-shadow:0 4px 14px rgba(0,0,0,.2); }
+    #ana-tip b { display:block; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; }
+    .ana-tabla-wrap { overflow-x:auto; margin-top:10px; }
+    .ana-tabla { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+    .ana-tabla th { font-size:11px; font-weight:500; color:#888; text-align:right; padding:6px 8px; border-bottom:1px solid #ddd; white-space:nowrap; }
+    .ana-tabla td { text-align:right; padding:6px 8px; border-bottom:1px solid #f0f0f0; white-space:nowrap; }
+    .ana-tabla th:first-child, .ana-tabla td:first-child { text-align:left; }
+    .ana-tabla tfoot td { font-weight:600; border-top:1px solid #ddd; border-bottom:0; }
 
     .ing-row { display:flex; gap:6px; align-items:center; padding:6px 0; border-bottom:1px solid #f0f0f0; }
     .ing-row:last-child { border-bottom:none; }
@@ -136,8 +196,12 @@
       /* Pedidos > Análisis: métricas arriba, gráficos en 2 columnas */
       #sub-ped-analisis.active { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
       #sub-ped-analisis > .card { margin-bottom:0; }
-      #sub-ped-analisis > .card:nth-of-type(1) { grid-column:1 / -1; }
-      #sub-ped-analisis > .card:nth-of-type(4) { grid-column:1 / -1; }
+      #sub-ped-analisis > .card.ana-full { grid-column:1 / -1; }
+      .ana-filtros { grid-template-columns:repeat(5, minmax(0, 1fr)); }
+      .ana-kpis { grid-template-columns:repeat(4, 1fr); }
+      .ms { position:relative; }
+      .ms-panel { left:0; right:auto; top:100%; width:max(100%, 300px); }
+      #ms-meses-panel { width:380px; }
 
       /* Stock > Productos: ingreso a la izquierda, catálogo a la derecha */
       #sub-stk-productos.active { display:grid; grid-template-columns:400px 1fr; gap:12px; align-items:start; }
@@ -310,32 +374,85 @@
 
     <!-- Análisis -->
     <div id="sub-ped-analisis" class="sub-section">
-      <div class="card">
-        <div class="card-title" style="margin-bottom:10px">Período</div>
-        <select id="ana-periodo" onchange="renderAnalisis()">
-          <option value="mes">Este mes</option>
-          <option value="3m">Últimos 3 meses</option>
-          <option value="12m">Últimos 12 meses</option>
-          <option value="todo">Todo</option>
-        </select>
-        <div class="metrics-grid3">
-          <div class="metric"><div class="metric-label">Facturado</div><div class="metric-value green" id="ana-facturado">$0</div></div>
-          <div class="metric"><div class="metric-label">Pedidos</div><div class="metric-value" id="ana-pedidos">0</div></div>
-          <div class="metric"><div class="metric-label">Unidades</div><div class="metric-value" id="ana-unidades">0</div></div>
+      <div class="card ana-full">
+        <div class="card-header">
+          <div class="card-title">Filtros</div>
+          <button class="btn btn-sm" onclick="anaLimpiar()"><i class="ti ti-filter-off"></i> Limpiar</button>
         </div>
+        <div class="ana-chips" id="ana-presets"></div>
+        <div class="ana-filtros">
+          <div class="ms">
+            <div class="ana-lbl">Meses</div>
+            <button class="ms-btn" id="ms-meses-btn" aria-expanded="false" onclick="anaAbrir('meses')"><span id="ms-meses-txt"></span><i class="ti ti-chevron-down"></i></button>
+            <div class="ms-panel" id="ms-meses-panel" style="display:none"><div class="ms-lista" id="ms-meses-lista"></div></div>
+          </div>
+          <div class="ms">
+            <div class="ana-lbl">Líneas</div>
+            <button class="ms-btn" id="ms-lineas-btn" aria-expanded="false" onclick="anaAbrir('lineas')"><span id="ms-lineas-txt"></span><i class="ti ti-chevron-down"></i></button>
+            <div class="ms-panel" id="ms-lineas-panel" style="display:none"><input id="ms-lineas-buscar" placeholder="🔍 Buscar…" oninput="anaMsRender('lineas')" /><div class="ms-lista" id="ms-lineas-lista"></div></div>
+          </div>
+          <div class="ms">
+            <div class="ana-lbl">Modelos</div>
+            <button class="ms-btn" id="ms-modelos-btn" aria-expanded="false" onclick="anaAbrir('modelos')"><span id="ms-modelos-txt"></span><i class="ti ti-chevron-down"></i></button>
+            <div class="ms-panel" id="ms-modelos-panel" style="display:none"><input id="ms-modelos-buscar" placeholder="🔍 Buscar…" oninput="anaMsRender('modelos')" /><div class="ms-lista" id="ms-modelos-lista"></div></div>
+          </div>
+          <div class="ms">
+            <div class="ana-lbl">Clientes</div>
+            <button class="ms-btn" id="ms-clientes-btn" aria-expanded="false" onclick="anaAbrir('clientes')"><span id="ms-clientes-txt"></span><i class="ti ti-chevron-down"></i></button>
+            <div class="ms-panel" id="ms-clientes-panel" style="display:none"><input id="ms-clientes-buscar" placeholder="🔍 Buscar…" oninput="anaMsRender('clientes')" /><div class="ms-lista" id="ms-clientes-lista"></div></div>
+          </div>
+          <div>
+            <div class="ana-lbl">Cobro</div>
+            <select id="ana-cobro" style="font-size:14px" onchange="anaFiltro.cobro = this.value; renderAnalisis()">
+              <option value="">Todos</option>
+              <option value="pagado">Pagados</option>
+              <option value="parcial">Con saldo</option>
+              <option value="pendiente">Sin cobrar</option>
+            </select>
+          </div>
+        </div>
+        <div class="ana-chips" id="ana-activos" style="margin-top:10px"></div>
+        <div class="ana-lbl" style="margin-top:12px">Ver gráficos por</div>
+        <div class="ana-chips" id="ana-metricas"></div>
+      </div>
+      <div class="card ana-full">
+        <div class="ana-kpis" id="ana-kpis"></div>
+        <div class="ana-nota" id="ana-comparacion"></div>
+        <div id="ana-destacados" style="margin-top:10px"></div>
+        <div class="ana-nota" id="ana-reparto" style="display:none">Con filtro de línea o modelo, el descuento, el IVA, el envío y lo cobrado de cada pedido se reparten en proporción al importe de sus productos.</div>
+      </div>
+      <div class="card ana-full">
+        <div class="card-header">
+          <div class="card-title" id="ana-evol-titulo">Evolución</div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm" onclick="toggle('ana-tabla')"><i class="ti ti-table"></i> Tabla</button>
+            <button class="btn btn-sm" onclick="anaExportar()"><i class="ti ti-download"></i> CSV</button>
+          </div>
+        </div>
+        <div id="ana-evolucion"><div class="empty">Sin datos</div></div>
+        <div id="ana-tabla" style="display:none"></div>
       </div>
       <div class="card">
-        <div class="card-title" style="margin-bottom:10px">Modelos más vendidos</div>
-        <div id="ana-top-productos"><div class="empty">Sin datos</div></div>
+        <div class="card-title" style="margin-bottom:10px">Por línea</div>
+        <div id="ana-lineas"><div class="empty">Sin datos</div></div>
       </div>
       <div class="card">
-        <div class="card-title" style="margin-bottom:10px">Mejores clientes</div>
-        <div id="ana-top-clientes"><div class="empty">Sin datos</div></div>
+        <div class="card-title" style="margin-bottom:10px">Por modelo</div>
+        <div id="ana-modelos"><div class="empty">Sin datos</div></div>
       </div>
       <div class="card">
-        <div class="card-title" style="margin-bottom:10px">Ventas por mes</div>
-        <div id="ana-por-mes"><div class="empty">Sin datos</div></div>
+        <div class="card-title" style="margin-bottom:10px">Por cliente</div>
+        <div id="ana-clientes"><div class="empty">Sin datos</div></div>
       </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px">Modelos sin ventas en el período</div>
+        <div id="ana-sin-venta"><div class="empty">Sin datos</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px">Clientes que no compraron en el período</div>
+        <div id="ana-sin-compra"><div class="empty">Sin datos</div></div>
+      </div>
+      <div id="ana-tip" style="display:none"></div>
     </div>
   </div>
 
@@ -917,7 +1034,7 @@ function iniciarListeners() {
     productos = s.docs.map(d => ({ id: d.id, ...d.data() }));
     productos.sort((a, b) => (a.linea + a.nombre).localeCompare(b.linea + b.nombre, 'es'));
     $('card-seed').style.display = productos.length ? 'none' : 'block';
-    renderProductos(); renderSelectsProductos(); renderCostos(); renderValorizacion();
+    renderProductos(); renderSelectsProductos(); renderCostos(); renderValorizacion(); renderAnalisis();
   }));
   unsubs.push(db.collection('materiasPrimas').onSnapshot(s => {
     materiasPrimas = s.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1759,38 +1876,489 @@ function imprimirListaPrecios() {
 }
 
 // ── Análisis ──
+const ANA_MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const ANA_MES_LARGO = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const ANA_METRICAS = { monto: 'Facturado', unid: 'Unidades', ped: 'Pedidos' };
+const ANA_TOPES = { lineas: 15, modelos: 10, clientes: 10, sinVenta: 8, sinCompra: 8 };
+let anaFiltro = { meses: new Set(), lineas: new Set(), modelos: new Set(), clientes: new Set(), cobro: '' };
+let anaMetrica = 'monto', anaVerTodo = {}, anaAbierto = null, anaFilasActuales = [];
+
+// Meses como 'AAAA-MM', en hora local y sin pasar por setMonth (que se desborda los días 31)
+function anaMesHoy() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function anaShift(mes, n) {
+  const [y, m] = mes.split('-').map(Number);
+  const t = y * 12 + (m - 1) + n;
+  return Math.floor(t / 12) + '-' + String(t % 12 + 1).padStart(2, '0');
+}
+function anaUltimos(n) { const h = anaMesHoy(); return Array.from({ length: n }, (_, i) => anaShift(h, -i)); }
+function anaMesLabel(mes, largo) {
+  const [y, m] = mes.split('-').map(Number);
+  return (largo ? ANA_MES_LARGO : ANA_MES)[m - 1] + ' ' + y;
+}
+function anaPresets() {
+  const h = anaMesHoy(), [y, m] = h.split('-').map(Number);
+  return [
+    ['Este mes', [h]],
+    ['Mes pasado', [anaShift(h, -1)]],
+    ['3 meses', anaUltimos(3)],
+    ['6 meses', anaUltimos(6)],
+    ['12 meses', anaUltimos(12)],
+    ['Este año', anaUltimos(m)],
+    ['Año pasado', Array.from({ length: 12 }, (_, i) => (y - 1) + '-' + String(i + 1).padStart(2, '0'))],
+    ['Todo', []]
+  ];
+}
+anaFiltro.meses = new Set(anaUltimos(12));
+
+function anaNorm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, ' '); }
+function anaFmt(v, metrica) {
+  if (metrica === 'monto') return money(v);
+  return Math.round(v).toLocaleString('es-AR') + (metrica === 'unid' ? ' u' : ' ped.');
+}
+function anaCompacto(v, metrica) {
+  const pre = metrica === 'monto' ? '$' : '';
+  if (v >= 1e6) return pre + (v / 1e6).toLocaleString('es-AR', { maximumFractionDigits: 1 }) + ' M';
+  if (v >= 1e3 && metrica === 'monto') return pre + (v / 1e3).toLocaleString('es-AR', { maximumFractionDigits: 0 }) + ' mil';
+  return pre + Math.round(v).toLocaleString('es-AR');
+}
+
+// Una fila por pedido no anulado. El importe de cada ítem es su parte del total en pesos:
+// así descuento, IVA, envío y tipo de cambio quedan repartidos y las líneas suman el total.
+function anaFilas() {
+  const porNombre = new Map();
+  clientes.forEach(c => [c.nombre, c.razon].forEach(n => { if (n) porNombre.set(anaNorm(n), c.id); }));
+  return pedidos.filter(p => p.estado !== 'anulado').map(p => {
+    const cli = cliById(p.clienteId) || cliById(porNombre.get(anaNorm(p.cliente)));
+    const total = pedTotalARS(p);
+    const lista = p.items || [];
+    const base = lista.reduce((a, it) => a + num(it.cant) * num(it.precio), 0);
+    const baseCant = lista.reduce((a, it) => a + num(it.cant), 0);
+    const items = lista.map(it => {
+      const pr = prodById(it.productoId);
+      const peso = base > 0 ? num(it.cant) * num(it.precio) / base : (baseCant > 0 ? num(it.cant) / baseCant : 0);
+      return {
+        key: pr ? pr.id : 'n:' + anaNorm(it.nombre),
+        nombre: pr ? pr.nombre : (it.nombre || 'Sin nombre'),
+        linea: (pr && pr.linea) || 'Sin línea',
+        cant: num(it.cant), precio: num(it.precio), monto: peso * total
+      };
+    });
+    const cobrado = pedCobrado(p);
+    const cobro = cobrado <= 0 ? 'pendiente' : (pedSaldo(p) <= 0 ? 'pagado' : 'parcial');
+    return {
+      p, fecha: p.fecha || '', mes: (p.fecha || '').slice(0, 7), total, cobrado, cobro, items,
+      cliKey: cli ? cli.id : 'n:' + anaNorm(p.cliente),
+      cliNombre: cli ? (cli.nombre || cli.razon) : (p.cliente || 'Sin nombre')
+    };
+  });
+}
+// Aplica línea, modelo, cliente y cobro (no el período)
+function anaAplicar(filas) {
+  const f = anaFiltro, porProd = f.lineas.size || f.modelos.size;
+  return filas.filter(x => (!f.clientes.size || f.clientes.has(x.cliKey)) && (!f.cobro || x.cobro === f.cobro)).map(x => {
+    const items = porProd ? x.items.filter(it => (!f.lineas.size || f.lineas.has(it.linea)) && (!f.modelos.size || f.modelos.has(it.key))) : x.items;
+    if (porProd && !items.length) return null;
+    const monto = porProd ? items.reduce((a, it) => a + it.monto, 0) : x.total;
+    const parte = porProd ? (x.total > 0 ? monto / x.total : 0) : 1;
+    return { ...x, items, monto, unid: items.reduce((a, it) => a + it.cant, 0), cobradoParte: x.cobrado * parte };
+  }).filter(Boolean);
+}
+function anaTotales(filas) {
+  const t = { monto: 0, unid: 0, ped: filas.length, cobrado: 0, saldo: 0 };
+  filas.forEach(x => {
+    t.monto += x.monto; t.unid += x.unid; t.cobrado += x.cobradoParte;
+    t.saldo += Math.max(0, x.monto - x.cobradoParte);
+  });
+  return t;
+}
+// Agrupa por línea/modelo (usa los ítems) o por cliente (usa el pedido)
+function anaAgrupar(filas, campo) {
+  const g = new Map();
+  const grupo = (key, nombre) => { if (!g.has(key)) g.set(key, { key, nombre, monto: 0, unid: 0, ped: 0, ultimo: '' }); return g.get(key); };
+  filas.forEach(x => {
+    if (campo === 'clientes') {
+      const c = grupo(x.cliKey, x.cliNombre);
+      c.monto += x.monto; c.unid += x.unid; c.ped += 1;
+      if (x.fecha > c.ultimo) c.ultimo = x.fecha;
+      return;
+    }
+    const vistos = new Set();
+    x.items.forEach(it => {
+      const k = campo === 'lineas' ? it.linea : it.key;
+      const c = grupo(k, campo === 'lineas' ? it.linea : it.nombre);
+      c.monto += it.monto; c.unid += it.cant;
+      if (!vistos.has(k)) { c.ped += 1; vistos.add(k); }
+    });
+  });
+  return [...g.values()];
+}
+// Período contra el que comparar: los N meses anteriores si son consecutivos,
+// si no los mismos meses del año anterior. Si incluye el mes en curso, ese mes
+// se compara solo hasta el mismo día para no medir un mes a medias contra uno entero.
+function anaComparacion() {
+  const sel = [...anaFiltro.meses].sort();
+  if (!sel.length) return null;
+  const consecutivos = sel.every((m, i) => !i || anaShift(sel[i - 1], 1) === m);
+  const salto = consecutivos ? -sel.length : -12;
+  const h = anaMesHoy();
+  const dia = sel.includes(h) ? String(new Date().getDate()).padStart(2, '0') : null;
+  const meses = sel.map(m => anaShift(m, salto));
+  let label = consecutivos
+    ? (meses.length === 1 ? anaMesLabel(meses[0]) : anaMesLabel(meses[0]) + ' a ' + anaMesLabel(meses[meses.length - 1]))
+    : 'los mismos meses del año anterior';
+  if (dia) label += ` (${anaMesLabel(anaShift(h, salto))} hasta el día ${Number(dia)})`;
+  return {
+    label,
+    pasa: x => meses.includes(x.mes) && (!dia || x.mes !== anaShift(h, salto) || x.fecha.slice(8, 10) <= dia)
+  };
+}
+function anaDelta(act, prev) {
+  if (!(prev > 0)) return '<div class="ana-delta"></div>';
+  const pct = (act - prev) / prev * 100;
+  if (Math.abs(pct) < 0.5) return '<div class="ana-delta">= igual</div>';
+  const txt = Math.abs(pct).toLocaleString('es-AR', { maximumFractionDigits: Math.abs(pct) < 10 ? 1 : 0 }) + '%';
+  return pct > 0 ? `<div class="ana-delta sube">▲ ${txt}</div>` : `<div class="ana-delta baja">▼ ${txt}</div>`;
+}
+
 function renderAnalisis() {
-  const per = $('ana-periodo').value;
-  const ahora = new Date();
-  let desde = '0000';
-  if (per === 'mes') desde = ahora.toISOString().slice(0, 7);
-  else if (per === '3m') { const d = new Date(ahora); d.setMonth(d.getMonth() - 3); desde = d.toISOString().slice(0, 10); }
-  else if (per === '12m') { const d = new Date(ahora); d.setMonth(d.getMonth() - 12); desde = d.toISOString().slice(0, 10); }
-  const activos = pedidos.filter(p => p.estado !== 'anulado' && (p.fecha || '') >= desde);
-  const facturado = activos.reduce((a, p) => a + pedTotalARS(p), 0);
-  const unidades = activos.reduce((a, p) => a + (p.items || []).reduce((x, it) => x + it.cant, 0), 0);
-  $('ana-facturado').textContent = money(facturado);
-  $('ana-pedidos').textContent = activos.length;
-  $('ana-unidades').textContent = unidades.toLocaleString('es-AR');
+  const todas = anaFilas();
+  const base = anaAplicar(todas);
+  const f = anaFiltro;
+  const filas = f.meses.size ? base.filter(x => f.meses.has(x.mes)) : base;
+  anaFilasActuales = filas;
+  const t = anaTotales(filas);
 
-  // Top productos
-  const porProd = {};
-  activos.forEach(p => (p.items || []).forEach(it => { porProd[it.nombre] = (porProd[it.nombre] || 0) + it.cant; }));
-  const topP = Object.entries(porProd).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  $('ana-top-productos').innerHTML = topP.length ? barras(topP, v => v.toLocaleString('es-AR') + ' u') : '<div class="empty">Sin datos</div>';
+  anaRenderControles(todas);
+  anaRenderKpis(todas, base, filas, t);
+  anaRenderEvolucion(filas);
+  anaRenderRanking('lineas', filas, t);
+  anaRenderRanking('modelos', filas, t);
+  anaRenderRanking('clientes', filas, t);
+  anaRenderSinVenta(filas);
+  anaRenderSinCompra(base, filas);
+  $('ana-reparto').style.display = (f.lineas.size || f.modelos.size) ? 'block' : 'none';
+  if (anaAbierto) anaMsRender(anaAbierto);
+}
 
-  // Top clientes
-  const porCli = {};
-  activos.forEach(p => { porCli[p.cliente] = (porCli[p.cliente] || 0) + pedTotalARS(p); });
-  const topC = Object.entries(porCli).sort((a, b) => b[1] - a[1]).slice(0, 6);
-  $('ana-top-clientes').innerHTML = topC.length ? barras(topC, money) : '<div class="empty">Sin datos</div>';
+// ── Controles de filtro ──
+function anaOpciones(campo) {
+  const todas = anaFilas();
+  if (campo === 'lineas') {
+    const set = new Set(productos.map(p => p.linea || 'Sin línea'));
+    todas.forEach(x => x.items.forEach(it => set.add(it.linea)));
+    return [...set].map(l => ({ key: l, nombre: l }));
+  }
+  if (campo === 'modelos') {
+    const m = new Map();
+    productos.forEach(p => m.set(p.id, { key: p.id, nombre: p.nombre, sub: p.linea || 'Sin línea' }));
+    todas.forEach(x => x.items.forEach(it => { if (!m.has(it.key)) m.set(it.key, { key: it.key, nombre: it.nombre, sub: it.linea }); }));
+    const lineas = anaFiltro.lineas;
+    return [...m.values()].filter(o => !lineas.size || lineas.has(o.sub));
+  }
+  const m = new Map();
+  todas.forEach(x => { if (!m.has(x.cliKey)) m.set(x.cliKey, { key: x.cliKey, nombre: x.cliNombre }); });
+  return [...m.values()];
+}
+function anaNombreDe(campo, key) { const o = anaOpciones(campo).find(x => x.key === key); return o ? o.nombre : key; }
+function anaRenderControles(todas) {
+  const f = anaFiltro;
+  const clave = [...f.meses].sort().join();
+  $('ana-presets').innerHTML = anaPresets().map(([n, ms], i) =>
+    `<button class="ana-chip${[...ms].sort().join() === clave ? ' active' : ''}" onclick="anaPreset(${i})">${n}</button>`).join('');
+  $('ana-metricas').innerHTML = Object.entries(ANA_METRICAS).map(([k, n]) =>
+    `<button class="ana-chip${anaMetrica === k ? ' active' : ''}" onclick="anaMetrica='${k}'; renderAnalisis()">${n}</button>`).join('');
 
-  // Por mes (últimos 6, sobre todos los pedidos activos)
-  const meses = [];
-  for (let i = 5; i >= 0; i--) { const d = new Date(); d.setMonth(d.getMonth() - i); meses.push(d.toISOString().slice(0, 7)); }
-  const porMes = meses.map(m => [m.split('-').reverse().join('/'),
-    pedidos.filter(p => p.estado !== 'anulado' && (p.fecha || '').startsWith(m)).reduce((a, p) => a + pedTotalARS(p), 0)]);
-  $('ana-por-mes').innerHTML = barras(porMes, money);
+  const sel = [...f.meses].sort();
+  $('ms-meses-txt').textContent = !sel.length ? 'Todos' : sel.length === 1 ? anaMesLabel(sel[0], true) : sel.length + ' meses';
+  $('ms-meses-btn').classList.toggle('con-filtro', sel.length > 0);
+  [['lineas', 'Todas', 'líneas'], ['modelos', 'Todos', 'modelos'], ['clientes', 'Todos', 'clientes']].forEach(([c, tod, plural]) => {
+    const n = f[c].size;
+    $('ms-' + c + '-txt').textContent = !n ? tod : n === 1 ? anaNombreDe(c, [...f[c]][0]) : n + ' ' + plural;
+    $('ms-' + c + '-btn').classList.toggle('con-filtro', n > 0);
+  });
+  $('ana-cobro').value = f.cobro;
+
+  const chips = [];
+  ['lineas', 'modelos', 'clientes'].forEach(c => f[c].forEach(k => chips.push(
+    `<button class="ana-chip" data-k="${esc(k)}" onclick="anaToggle('${c}', this.dataset.k)" title="Quitar filtro">${esc(anaNombreDe(c, k))}<i class="ti ti-x"></i></button>`)));
+  $('ana-activos').innerHTML = chips.join('');
+  $('ana-activos').style.display = chips.length ? 'flex' : 'none';
+}
+function anaPreset(i) { anaFiltro.meses = new Set(anaPresets()[i][1]); renderAnalisis(); }
+function anaLimpiar() {
+  anaFiltro = { meses: new Set(anaUltimos(12)), lineas: new Set(), modelos: new Set(), clientes: new Set(), cobro: '' };
+  anaVerTodo = {};
+  renderAnalisis();
+}
+function anaToggle(campo, key) {
+  const set = anaFiltro[campo];
+  if (set.has(key)) set.delete(key); else set.add(key);
+  // Un modelo que quedó fuera de las líneas elegidas dejaría el análisis vacío sin que se note por qué
+  if (campo === 'lineas' && anaFiltro.modelos.size) {
+    const validos = new Set(anaOpciones('modelos').map(o => o.key));
+    anaFiltro.modelos.forEach(k => { if (!validos.has(k)) anaFiltro.modelos.delete(k); });
+  }
+  renderAnalisis();
+}
+function anaAnioToggle(anio) {
+  const h = anaMesHoy();
+  const meses = Array.from({ length: 12 }, (_, i) => anio + '-' + String(i + 1).padStart(2, '0')).filter(m => m <= h);
+  const todos = meses.every(m => anaFiltro.meses.has(m));
+  meses.forEach(m => { if (todos) anaFiltro.meses.delete(m); else anaFiltro.meses.add(m); });
+  renderAnalisis();
+}
+function anaAbrir(campo) {
+  const abrir = anaAbierto !== campo;
+  anaCerrar();
+  if (!abrir) return;
+  anaAbierto = campo;
+  $('ms-' + campo + '-panel').style.display = 'block';
+  $('ms-' + campo + '-btn').setAttribute('aria-expanded', 'true');
+  anaMsRender(campo);
+  const buscar = $('ms-' + campo + '-buscar');
+  if (buscar && window.innerWidth >= 900) buscar.focus();
+}
+function anaCerrar() {
+  if (!anaAbierto) return;
+  $('ms-' + anaAbierto + '-panel').style.display = 'none';
+  $('ms-' + anaAbierto + '-btn').setAttribute('aria-expanded', 'false');
+  const buscar = $('ms-' + anaAbierto + '-buscar');
+  if (buscar) buscar.value = '';
+  anaAbierto = null;
+}
+document.addEventListener('click', e => {
+  // composedPath y no closest: al elegir una opción la lista se redibuja y el botón ya no está en el documento
+  if (anaAbierto && !e.composedPath().some(el => el.classList && el.classList.contains('ms'))) anaCerrar();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') anaCerrar(); });
+function anaMsRender(campo) {
+  const lista = $('ms-' + campo + '-lista');
+  if (campo === 'meses') {
+    const h = anaMesHoy(), anioHoy = Number(h.slice(0, 4));
+    const conVentas = new Set(pedidos.filter(p => p.estado !== 'anulado').map(p => (p.fecha || '').slice(0, 7)));
+    const primero = [...conVentas].filter(Boolean).sort()[0] || h;
+    let html = '';
+    for (let y = anioHoy; y >= Number(primero.slice(0, 4)); y--) {
+      html += `<div class="mes-anio"><button class="mes-anio-btn" onclick="anaAnioToggle(${y})" title="Elegir o quitar todo el año">${y}</button><div class="mes-grid">` +
+        ANA_MES.map((n, i) => {
+          const m = y + '-' + String(i + 1).padStart(2, '0');
+          const cl = (anaFiltro.meses.has(m) ? ' sel' : '') + (conVentas.has(m) ? '' : ' vacio');
+          return `<button class="mes-btn${cl}" ${m > h ? 'disabled' : ''} data-k="${m}" onclick="anaToggle('meses', this.dataset.k)">${n}</button>`;
+        }).join('') + '</div></div>';
+    }
+    lista.innerHTML = html;
+    return;
+  }
+  const q = anaNorm($('ms-' + campo + '-buscar').value);
+  const ops = anaOpciones(campo)
+    .filter(o => !q || anaNorm(o.nombre).includes(q))
+    .sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'));
+  lista.innerHTML = ops.length ? ops.map(o => `
+    <button class="ms-opt${anaFiltro[campo].has(o.key) ? ' sel' : ''}" data-k="${esc(o.key)}" onclick="anaToggle('${campo}', this.dataset.k)">
+      <i class="ti ti-check"></i><span>${esc(o.nombre)}</span>${o.sub ? `<span class="ms-sub">${esc(o.sub)}</span>` : ''}
+    </button>`).join('') : '<div class="empty" style="padding:1rem">Sin resultados</div>';
+}
+
+// ── Métricas ──
+function anaRenderKpis(todas, base, filas, t) {
+  const f = anaFiltro;
+  const comp = anaComparacion();
+  const prevFilas = comp ? base.filter(comp.pasa) : [];
+  const prev = anaTotales(prevFilas);
+  const hay = prevFilas.length > 0;
+  const ticket = x => x.ped ? x.monto / x.ped : 0;
+  const pxu = x => x.unid ? x.monto / x.unid : 0;
+  const cliActivos = new Set(filas.map(x => x.cliKey));
+  // Cliente nuevo: su primera compra (de cualquier producto) cae dentro de los meses elegidos
+  const primera = new Map();
+  todas.forEach(x => { if (x.fecha && (!primera.has(x.cliKey) || x.fecha < primera.get(x.cliKey))) primera.set(x.cliKey, x.fecha); });
+  const nuevos = f.meses.size ? [...cliActivos].filter(k => f.meses.has((primera.get(k) || '').slice(0, 7))).length : 0;
+  const tile = (label, valor, sub, cl) => `<div class="metric"><div class="metric-label">${label}</div><div class="metric-value${cl ? ' ' + cl : ''}">${valor}</div>${sub || '<div class="ana-delta"></div>'}</div>`;
+  const d = (a, b) => hay ? anaDelta(a, b) : '';
+  $('ana-kpis').innerHTML = [
+    tile('Facturado', money(t.monto), d(t.monto, prev.monto), 'green'),
+    tile('Pedidos', t.ped.toLocaleString('es-AR'), d(t.ped, prev.ped)),
+    tile('Unidades', t.unid.toLocaleString('es-AR'), d(t.unid, prev.unid)),
+    tile('Ticket promedio', money(ticket(t)), d(ticket(t), ticket(prev))),
+    tile('Precio x unidad', money(pxu(t)), d(pxu(t), pxu(prev))),
+    tile('Clientes', cliActivos.size.toLocaleString('es-AR'), nuevos ? `<div class="ana-delta">${nuevos} nuevo${nuevos !== 1 ? 's' : ''}</div>` : ''),
+    tile('Cobrado', money(t.cobrado)),
+    tile('Por cobrar', money(t.saldo))
+  ].join('');
+  $('ana-comparacion').textContent = !comp ? '' : hay
+    ? 'Las flechas comparan con ' + comp.label + '. Los montos son nominales, sin ajustar por inflación.'
+    : 'No hay ventas para comparar en ' + comp.label + '.';
+
+  const dest = [];
+  const meses = new Map();
+  filas.forEach(x => { if (x.mes) meses.set(x.mes, (meses.get(x.mes) || 0) + x.monto); });
+  const mejorMes = [...meses.entries()].sort((a, b) => b[1] - a[1])[0];
+  if (meses.size > 1) dest.push(['Mejor mes', anaMesLabel(mejorMes[0], true) + ' · ' + money(mejorMes[1])]);
+  const lider = (campo, label) => {
+    const g = anaAgrupar(filas, campo).sort((a, b) => b.monto - a.monto);
+    if (g.length > 1 && t.monto > 0) dest.push([label, esc(g[0].nombre) + ' · ' + Math.round(g[0].monto / t.monto * 100) + '%']);
+    return g;
+  };
+  lider('lineas', 'Línea líder');
+  lider('modelos', 'Modelo líder');
+  const clis = lider('clientes', 'Mejor cliente');
+  if (clis.length > 5 && t.monto > 0) dest.push(['Concentración', 'Los 5 mejores clientes son el ' + Math.round(clis.slice(0, 5).reduce((a, c) => a + c.monto, 0) / t.monto * 100) + '% de lo facturado']);
+  $('ana-destacados').innerHTML = dest.map(([a, b]) => `<div class="ana-dest"><span>${a}</span><span>${b}</span></div>`).join('');
+}
+
+// ── Evolución: por mes, o por día si se eligió un solo mes ──
+function anaBuckets(filas) {
+  const sel = [...anaFiltro.meses].sort();
+  const vacio = (key, label, corto) => ({ key, label, corto, monto: 0, unid: 0, ped: 0 });
+  let buckets;
+  if (sel.length === 1) {
+    const [y, m] = sel[0].split('-').map(Number);
+    const dias = new Date(y, m, 0).getDate();
+    buckets = Array.from({ length: dias }, (_, i) => {
+      const dd = String(i + 1).padStart(2, '0');
+      return vacio(sel[0] + '-' + dd, dd + '/' + String(m).padStart(2, '0') + '/' + y, String(i + 1));
+    });
+  } else {
+    let meses = sel;
+    if (!meses.length) {
+      const conFecha = filas.map(x => x.mes).filter(Boolean).sort();
+      meses = [];
+      if (conFecha.length) for (let m = conFecha[0], fin = conFecha[conFecha.length - 1]; m <= fin; m = anaShift(m, 1)) meses.push(m);
+    }
+    const conAnio = new Set(meses.filter((m, i) => !i || m.endsWith('-01')));
+    buckets = meses.map(m => vacio(m, anaMesLabel(m), ANA_MES[Number(m.slice(5)) - 1] + (conAnio.has(m) ? " '" + m.slice(2, 4) : '')));
+  }
+  const idx = new Map(buckets.map(b => [b.key, b]));
+  const clave = sel.length === 1 ? 'fecha' : 'mes';
+  filas.forEach(x => {
+    const b = idx.get(x[clave]);
+    if (b) { b.monto += x.monto; b.unid += x.unid; b.ped += 1; }
+  });
+  return buckets;
+}
+function anaRenderEvolucion(filas) {
+  const buckets = anaBuckets(filas);
+  const porDia = anaFiltro.meses.size === 1;
+  const metrica = anaMetrica;
+  $('ana-evol-titulo').textContent = ANA_METRICAS[metrica] + (porDia ? ' por día' : ' por mes');
+  if (!buckets.length || !filas.length) {
+    $('ana-evolucion').innerHTML = '<div class="empty">Sin datos para estos filtros</div>';
+    $('ana-tabla').innerHTML = '';
+    return;
+  }
+  const max = Math.max(...buckets.map(b => b[metrica]), 1);
+  const pot = Math.pow(10, Math.floor(Math.log10(max)));
+  const tope = ([1, 2, 2.5, 5, 10].find(n => n * pot >= max) || 10) * pot;
+  const altoGrafico = 168; // alto del área de barras (190 - 22 de etiquetas)
+  const lineas = [1, 0.5, 0].map(r => {
+    const top = altoGrafico * (1 - r);
+    return `<div class="ana-grid${r === 0 ? ' base' : ''}" style="top:${top}px"></div><div class="ana-grid-lbl" style="top:${top}px">${r ? anaCompacto(tope * r, metrica) : '0'}</div>`;
+  }).join('');
+  // Con muchas columnas se etiqueta una de cada tantas para que no se pisen
+  const paso = porDia ? 5 : buckets.length > 36 ? 6 : buckets.length > 16 ? 3 : buckets.length > 10 ? 2 : 1;
+  const cols = buckets.map((b, i) => {
+    const etiqueta = porDia ? (i === 0 || (i + 1) % paso === 0) : i % paso === 0;
+    return `<div class="ana-col" tabindex="0" data-l="${esc(b.label)}" data-v="${esc(anaFmt(b[metrica], metrica))}">
+      <div class="ana-col-bar" style="height:${b[metrica] / tope * 100}%"></div>
+      ${etiqueta ? `<div class="ana-col-lbl">${esc(b.corto)}</div>` : ''}
+    </div>`;
+  }).join('');
+  const minAncho = buckets.length > 40 ? buckets.length * 11 + 62 : 0;
+  $('ana-evolucion').innerHTML = `<div class="ana-chart-scroll"><div class="ana-chart"${minAncho ? ` style="min-width:${minAncho}px"` : ''}>${lineas}${cols}</div></div>`;
+
+  const conVentas = porDia ? buckets.filter(b => b.ped) : buckets;
+  const tot = anaTotales(filas);
+  const fila = (a, b) => `<td>${a}</td><td>${money(b.monto)}</td><td>${b.unid.toLocaleString('es-AR')}</td><td>${b.ped.toLocaleString('es-AR')}</td><td>${b.ped ? money(b.monto / b.ped) : '—'}</td>`;
+  $('ana-tabla').innerHTML = `<div class="ana-tabla-wrap"><table class="ana-tabla">
+    <thead><tr><th>${porDia ? 'Día' : 'Mes'}</th><th>Facturado</th><th>Unidades</th><th>Pedidos</th><th>Ticket</th></tr></thead>
+    <tbody>${conVentas.map(b => '<tr>' + fila(esc(b.label), b) + '</tr>').join('')}</tbody>
+    <tfoot><tr>${fila('Total', tot)}</tr></tfoot>
+  </table></div>`;
+}
+// Tooltip único de las columnas (mouse y, en el celular, tocando la columna)
+function anaTipMostrar(col, x, y) {
+  const tip = $('ana-tip');
+  tip.textContent = '';
+  const v = document.createElement('b');
+  v.textContent = col.dataset.v;
+  tip.append(v, document.createTextNode(col.dataset.l));
+  tip.style.display = 'block';
+  const r = col.getBoundingClientRect();
+  const px = x != null ? x : r.left + r.width / 2;
+  const py = y != null ? y : r.top + 20;
+  tip.style.left = Math.max(8, Math.min(window.innerWidth - tip.offsetWidth - 8, px - tip.offsetWidth / 2)) + 'px';
+  tip.style.top = Math.max(8, py - tip.offsetHeight - 12) + 'px';
+}
+function anaTipOcultar() { $('ana-tip').style.display = 'none'; }
+function anaTipPuntero(e) {
+  const col = e.target.closest && e.target.closest('.ana-col');
+  if (col) anaTipMostrar(col, e.clientX, e.clientY); else if (!(document.activeElement && document.activeElement.classList.contains('ana-col'))) anaTipOcultar();
+}
+document.addEventListener('pointermove', anaTipPuntero);
+document.addEventListener('pointerdown', anaTipPuntero); // en el celular un toque no siempre genera pointermove
+document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('ana-col')) anaTipMostrar(e.target); else anaTipOcultar(); });
+document.addEventListener('focusout', e => { if (e.target.classList && e.target.classList.contains('ana-col')) anaTipOcultar(); });
+
+// ── Rankings: tocar una fila la agrega como filtro ──
+function anaVerMasBtn(id, total, tope) {
+  if (total <= tope) return '';
+  return `<button class="btn btn-sm" style="margin-top:8px" onclick="anaVerTodo['${id}'] = !anaVerTodo['${id}']; renderAnalisis()">${anaVerTodo[id] ? 'Ver menos' : 'Ver los ' + total}</button>`;
+}
+function anaRenderRanking(campo, filas, t) {
+  const el = $('ana-' + campo), m = anaMetrica;
+  const g = anaAgrupar(filas, campo).filter(x => x[m] > 0).sort((a, b) => b[m] - a[m]);
+  if (!g.length) { el.innerHTML = '<div class="empty">Sin datos para estos filtros</div>'; return; }
+  const tope = ANA_TOPES[campo];
+  const max = g[0][m];
+  const denom = t[m] || 1;
+  el.innerHTML = (anaVerTodo[campo] ? g : g.slice(0, tope)).map(x => `
+    <button class="ana-rank${anaFiltro[campo].has(x.key) ? ' sel' : ''}" data-k="${esc(x.key)}" onclick="anaToggle('${campo}', this.dataset.k)" title="Filtrar por ${esc(x.nombre)}">
+      <div class="ana-rank-top"><span class="ana-rank-nom">${esc(x.nombre)}</span><span class="ana-rank-val">${anaFmt(x[m], m)} · ${Math.round(x[m] / denom * 100)}%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${x[m] / max * 100}%"></div></div>
+    </button>`).join('') + anaVerMasBtn(campo, g.length, tope);
+}
+function anaRenderSinVenta(filas) {
+  const f = anaFiltro;
+  const vendidos = new Set();
+  filas.forEach(x => x.items.forEach(it => vendidos.add(it.key)));
+  const lista = productos
+    .filter(p => !vendidos.has(p.id) && (!f.lineas.size || f.lineas.has(p.linea || 'Sin línea')) && (!f.modelos.size || f.modelos.has(p.id)))
+    .sort((a, b) => (b.stock || 0) - (a.stock || 0));
+  if (!lista.length) { $('ana-sin-venta').innerHTML = '<div class="empty">Todos los modelos tuvieron ventas</div>'; return; }
+  const tope = ANA_TOPES.sinVenta;
+  $('ana-sin-venta').innerHTML = (anaVerTodo.sinVenta ? lista : lista.slice(0, tope)).map(p =>
+    `<div class="ana-lista-row"><span>${esc(p.nombre)}</span><span>${(p.stock || 0).toLocaleString('es-AR')} u en stock</span></div>`).join('') + anaVerMasBtn('sinVenta', lista.length, tope);
+}
+function anaRenderSinCompra(base, filas) {
+  if (!anaFiltro.meses.size) { $('ana-sin-compra').innerHTML = '<div class="empty">Elegí meses para ver quién dejó de comprar</div>'; return; }
+  const activos = new Set(filas.map(x => x.cliKey));
+  const lista = anaAgrupar(base, 'clientes').filter(c => !activos.has(c.key)).sort((a, b) => b.ultimo.localeCompare(a.ultimo));
+  if (!lista.length) { $('ana-sin-compra').innerHTML = '<div class="empty">Todos los clientes compraron</div>'; return; }
+  const tope = ANA_TOPES.sinCompra;
+  $('ana-sin-compra').innerHTML = (anaVerTodo.sinCompra ? lista : lista.slice(0, tope)).map(c =>
+    `<div class="ana-lista-row"><span>${esc(c.nombre)}</span><span>última compra ${fmtFecha(c.ultimo)}</span></div>`).join('') + anaVerMasBtn('sinCompra', lista.length, tope);
+}
+
+// ── Exportar lo filtrado, una fila por ítem ──
+function anaExportar() {
+  if (!anaFilasActuales.length) return alert('No hay datos para exportar con estos filtros.');
+  const celda = v => {
+    if (typeof v === 'number') return String(v);
+    let s = String(v == null ? '' : v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s; // que Excel no lo interprete como fórmula
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  const filas = [['Fecha', 'Remito', 'Cliente', 'Línea', 'Modelo', 'Unidades', 'Precio unitario', 'Moneda', 'Importe en pesos']];
+  anaFilasActuales.forEach(x => x.items.forEach(it => filas.push([
+    x.fecha, remitoNum(x.p.numero), x.cliNombre, it.linea, it.nombre, it.cant, it.precio, x.p.moneda || 'ARS', Math.round(it.monto)
+  ])));
+  // BOM y ';' para que Excel en español lo abra con acentos y separado en columnas
+  const csv = '﻿' + filas.map(r => r.map(celda).join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'modelar-analisis-' + hoy() + '.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
 }
 function barras(pares, fmt) {
   const max = Math.max(...pares.map(p => p[1]), 1);
