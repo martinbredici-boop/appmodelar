@@ -177,6 +177,18 @@
     table.costos { width:100%; border-collapse:collapse; font-size:12px; }
     table.costos th { text-align:right; padding:7px 8px; background:#f7f7f7; color:#888; font-weight:600; font-size:10px; text-transform:uppercase; letter-spacing:.03em; white-space:nowrap; position:sticky; top:0; }
     table.costos th:first-child, table.costos td:first-child { text-align:left; }
+    /* ── Clientes > Seguimiento ── */
+    .segu-filtros { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+    .segu-filtros > input { grid-column:1 / -1; margin:0; }
+    .segu-filtros select, .segu-filtros input { font-size:14px; }
+    .segu-config { border:1px solid #e5e5e5; border-radius:10px; padding:12px; margin-top:12px; background:#fafafa; }
+    .segu-config textarea { width:100%; font-family:inherit; font-size:14px; border:1px solid #ddd; border-radius:8px; padding:9px 12px; resize:vertical; box-sizing:border-box; }
+    .segu-motivo { font-size:12px; color:#555; margin-top:4px; }
+    .segu-motivo b { color:#1a1a1a; }
+    .segu-acciones { display:flex; gap:6px; flex-wrap:wrap; }
+    .btn-wa { background:#16a34a; color:#fff; border-color:transparent; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+    .btn-wa.sin-tel { background:#f0f0f0; color:#999; }
+    .segu-hist { border-top:1px solid #eee; margin-top:6px; padding-top:6px; }
     table.costos td { padding:7px 8px; border-bottom:1px solid #f5f5f5; text-align:right; white-space:nowrap; }
     table.costos td.nombre { font-weight:500; max-width:150px; white-space:normal; }
     table.costos td.lista { font-weight:700; }
@@ -198,6 +210,8 @@
       #sub-ped-analisis > .card { margin-bottom:0; }
       #sub-ped-analisis > .card.ana-full { grid-column:1 / -1; }
       .ana-filtros { grid-template-columns:repeat(5, minmax(0, 1fr)); }
+      .segu-filtros { grid-template-columns:2fr repeat(4, minmax(0, 1fr)); }
+      .segu-filtros > input { grid-column:auto; }
       .ana-kpis { grid-template-columns:repeat(4, 1fr); }
       .ms { position:relative; }
       .ms-panel { left:0; right:auto; top:100%; width:max(100%, 300px); }
@@ -458,7 +472,61 @@
 
   <!-- ════════ CLIENTES ════════ -->
   <div id="main-clientes" class="main-section">
-    <div class="card" style="margin-top:14px">
+    <div class="sub-wrap"><div class="sub-tabs">
+      <button class="sub-tab active" id="stab-cli-lista-sec" onclick="showSub('clientes','cli-lista-sec')">Lista</button>
+      <button class="sub-tab" id="stab-cli-seguimiento" onclick="showSub('clientes','cli-seguimiento')">Seguimiento</button>
+    </div></div>
+
+    <!-- Seguimiento -->
+    <div id="sub-cli-seguimiento" class="sub-section">
+      <div class="card segu-full">
+        <div class="ana-kpis" id="segu-kpis"></div>
+        <div class="ana-nota" id="segu-nota"></div>
+      </div>
+      <div class="card segu-full">
+        <div class="card-header">
+          <div class="card-title">Clientes</div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm" onclick="seguCopiarLista()" title="Copiar nombres y teléfonos de esta lista"><i class="ti ti-copy"></i> Copiar lista</button>
+            <button class="btn btn-sm" onclick="toggle('segu-config')"><i class="ti ti-settings"></i> Mensajes</button>
+          </div>
+        </div>
+        <div class="ana-chips" id="segu-grupos"></div>
+        <div class="segu-filtros">
+          <input id="segu-buscar" placeholder="🔍 Buscar cliente…" oninput="renderSeguimiento()" />
+          <select id="segu-pais" onchange="renderSeguimiento()"><option value="">Todos los países</option></select>
+          <select id="segu-prov" onchange="renderSeguimiento()"><option value="">Todas las provincias</option></select>
+          <select id="segu-linea" onchange="renderSeguimiento()"><option value="">Todas las líneas</option></select>
+          <select id="segu-plantilla" onchange="renderSeguimiento()">
+            <option value="">Mensaje: según el motivo</option>
+            <option value="saldo">Mensaje: saldo pendiente</option>
+            <option value="recompra">Mensaje: le toca reponer</option>
+            <option value="reactivar">Mensaje: hace mucho no compra</option>
+            <option value="promo">Mensaje: promoción</option>
+          </select>
+        </div>
+        <div id="segu-config" style="display:none" class="segu-config">
+          <div class="ana-nota" style="margin-top:0">Podés usar <b>{nombre}</b>, <b>{linea}</b>, <b>{ultima_compra}</b> y <b>{saldo}</b>: se reemplazan por los datos de cada cliente. WhatsApp se abre con el texto escrito y vos decidís si lo mandás.</div>
+          <label>Saldo pendiente</label><textarea id="segu-tpl-saldo" rows="3"></textarea>
+          <label>Le toca reponer</label><textarea id="segu-tpl-recompra" rows="3"></textarea>
+          <label>Hace mucho no compra</label><textarea id="segu-tpl-reactivar" rows="3"></textarea>
+          <label>Promoción</label><textarea id="segu-tpl-promo" rows="3"></textarea>
+          <div class="row">
+            <div><label>"En riesgo" después de (días sin comprar)</label><input id="segu-dias-riesgo" type="number" inputmode="numeric" /></div>
+            <div><label>"Dormido" después de (días sin comprar)</label><input id="segu-dias-dormido" type="number" inputmode="numeric" /></div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" style="flex:1" onclick="seguGuardarConfig()">Guardar mensajes</button>
+            <button class="btn" onclick="seguRestaurarConfig()">Volver a los textos de ejemplo</button>
+          </div>
+        </div>
+        <div id="segu-lista" style="margin-top:8px"><div class="empty">Sin clientes cargados</div></div>
+      </div>
+    </div>
+
+    <!-- Lista -->
+    <div id="sub-cli-lista-sec" class="sub-section active">
+    <div class="card">
       <div class="card-header">
         <div class="card-title">Clientes</div>
         <button class="btn btn-sm" onclick="cliNuevo()"><i class="ti ti-plus"></i> Nuevo</button>
@@ -497,6 +565,7 @@
         <select id="cli-filtro-pais" onchange="renderClientes()"><option value="">Todos los países</option></select>
       </div>
       <div id="cli-lista" style="margin-top:8px"><div class="empty">Sin clientes cargados</div></div>
+    </div>
     </div>
   </div>
   <datalist id="provincias-list">
@@ -1034,7 +1103,7 @@ function iniciarListeners() {
     productos = s.docs.map(d => ({ id: d.id, ...d.data() }));
     productos.sort((a, b) => (a.linea + a.nombre).localeCompare(b.linea + b.nombre, 'es'));
     $('card-seed').style.display = productos.length ? 'none' : 'block';
-    renderProductos(); renderSelectsProductos(); renderCostos(); renderValorizacion(); renderAnalisis();
+    renderProductos(); renderSelectsProductos(); renderCostos(); renderValorizacion(); renderAnalisis(); renderSeguimiento();
   }));
   unsubs.push(db.collection('materiasPrimas').onSnapshot(s => {
     materiasPrimas = s.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1044,7 +1113,7 @@ function iniciarListeners() {
   unsubs.push(db.collection('pedidos').onSnapshot(s => {
     pedidos = s.docs.map(d => ({ id: d.id, ...d.data() }));
     pedidos.sort((a, b) => (b.fecha || '').localeCompare(a.fecha || '') || (b.numero || 0) - (a.numero || 0));
-    renderHistorial(); renderAnalisis();
+    renderHistorial(); renderAnalisis(); renderSeguimiento();
   }));
   unsubs.push(db.collection('ingresos').onSnapshot(s => {
     ingresos = s.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1064,7 +1133,11 @@ function iniciarListeners() {
   unsubs.push(db.collection('clientes').onSnapshot(s => {
     clientes = s.docs.map(d => ({ id: d.id, ...d.data() }));
     clientes.sort((a, b) => (a.nombre || a.razon || '').localeCompare(b.nombre || b.razon || '', 'es'));
-    renderClientes(); renderSelectClientes(); renderHistorial(); renderAnalisis();
+    renderClientes(); renderSelectClientes(); renderHistorial(); renderAnalisis(); renderSeguimiento();
+  }));
+  unsubs.push(db.collection('config').doc('seguimiento').onSnapshot(d => {
+    seguConfig = { ...SEGU_DEFAULT, ...(d.exists ? d.data() : {}), plantillas: { ...SEGU_DEFAULT.plantillas, ...((d.exists && d.data().plantillas) || {}) } };
+    seguCargarForm(); renderSeguimiento();
   }));
   unsubs.push(db.collection('config').doc('costos').onSnapshot(d => {
     costosParams = d.exists ? { ...DEFAULT_PARAMS, ...d.data(), matrices: { ...DEFAULT_PARAMS.matrices, ...(d.data().matrices || {}) }, cajas: { ...DEFAULT_PARAMS.cajas, ...(d.data().cajas || {}) } } : { ...DEFAULT_PARAMS };
@@ -1312,6 +1385,273 @@ async function cliBorrar(id) {
   if (c && confirm('¿Eliminar al cliente ' + cliNumFmt(c.numero) + ' ' + c.nombre + '? Sus pedidos quedan en el historial.')) {
     await db.collection('clientes').doc(id).delete();
   }
+}
+
+// ══════════════════════ SEGUIMIENTO DE CLIENTES ══════════════════════
+// Clasifica a cada cliente según su última compra, cada cuánto compra y si debe plata,
+// y arma la lista de a quién escribirle. WhatsApp se abre con el mensaje escrito:
+// la app nunca manda nada sola.
+const SEGU_DEFAULT = {
+  diasRiesgo: 90, diasDormido: 180, diasPausa: 14,
+  plantillas: {
+    saldo: 'Hola {nombre}, ¿cómo andás? Te escribo de Modelar Moldes. Me figura un saldo pendiente de {saldo} del pedido del {ultima_compra}. ¿Me confirmás cuándo podés transferirlo? ¡Gracias!',
+    recompra: 'Hola {nombre}, ¿cómo va todo? Te escribo de Modelar Moldes. Por los tiempos de tus últimos pedidos, calculo que en breve vas a necesitar reponer moldes de {linea}. ¿Querés que te arme un presupuesto?',
+    reactivar: 'Hola {nombre}, ¿cómo andás? Te escribo de Modelar Moldes. Hace un tiempo que no hablamos y quería contarte que tenemos modelos nuevos. ¿Te paso el catálogo actualizado?',
+    promo: 'Hola {nombre}, ¿cómo andás? Te escribo de Modelar Moldes. Este mes tenemos una promoción en moldes de {linea}. ¿Te paso los detalles?'
+  }
+};
+let seguConfig = JSON.parse(JSON.stringify(SEGU_DEFAULT));
+let seguGrupo = 'contactar', seguVerTodo = false, seguFilasActuales = [];
+const SEGU_GRUPOS = [
+  ['contactar', 'Para contactar'], ['activo', 'Activos'], ['riesgo', 'En riesgo'],
+  ['dormido', 'Dormidos'], ['saldo', 'Con saldo'], ['sin', 'Sin compras'], ['todos', 'Todos']
+];
+const SEGU_ESTADOS = {
+  activo:  { label: 'Activo',      cls: 'badge-ok' },
+  riesgo:  { label: 'En riesgo',   cls: 'badge-warn' },
+  dormido: { label: 'Dormido',     cls: 'badge-low' },
+  sin:     { label: 'Sin compras', cls: '' }
+};
+const SEGU_MOTIVOS = {
+  saldo:     { prio: 1, plantilla: 'saldo' },
+  recompra:  { prio: 2, plantilla: 'recompra' },
+  riesgo:    { prio: 3, plantilla: 'reactivar' },
+  dormido:   { prio: 4, plantilla: 'reactivar' },
+  sin:       { prio: 5, plantilla: 'promo' }
+};
+const SEGU_PREFIJOS = { 'argentina': '54', 'uruguay': '598', 'paraguay': '595', 'chile': '56', 'bolivia': '591', 'brasil': '55', 'brazil': '55', 'peru': '51', 'perú': '51', 'mexico': '52', 'méxico': '52', 'colombia': '57', 'ecuador': '593', 'venezuela': '58' };
+
+function seguDias(desde, hasta) {
+  if (!desde) return null;
+  const a = Date.UTC(...desde.slice(0, 10).split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0)));
+  const b = Date.UTC(...hasta.slice(0, 10).split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0)));
+  return Math.round((b - a) / 86400000);
+}
+function seguSumarDias(iso, n) {
+  const d = new Date(iso.slice(0, 10) + 'T12:00:00'); d.setDate(d.getDate() + n);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function seguHace(dias) {
+  if (dias == null) return '';
+  if (dias <= 0) return 'hoy';
+  if (dias === 1) return 'ayer';
+  if (dias < 60) return 'hace ' + dias + ' días';
+  const m = Math.round(dias / 30);
+  return m < 24 ? 'hace ' + m + ' meses' : 'hace ' + Math.round(dias / 365) + ' años';
+}
+
+// Teléfono → número para wa.me (código de país + número, solo dígitos). null si no se puede armar.
+function seguWaNumero(tel, pais) {
+  let d = String(tel || '').replace(/\D/g, '');
+  if (!d) return null;
+  if (d.startsWith('00')) d = d.slice(2);
+  const pref = SEGU_PREFIJOS[anaNorm(pais || 'Argentina')] || SEGU_PREFIJOS[String(pais || '').toLowerCase().trim()];
+  if (pref === '54' || (!pref && d.startsWith('54'))) {
+    if (d.startsWith('549')) return d.length === 13 ? d : null;
+    if (d.startsWith('54')) d = d.slice(2);
+    if (d.startsWith('0')) d = d.slice(1);
+    // Saca el 15 después de la característica (11 15 xxxx xxxx, 351 15 xxx xxxx, etc.)
+    if (d.length === 12) {
+      for (const a of [2, 3, 4]) if (d.substr(a, 2) === '15') { d = d.slice(0, a) + d.slice(a + 2); break; }
+    }
+    return d.length === 10 ? '549' + d : null;
+  }
+  if (pref) {
+    if (d.startsWith(pref) && d.length > pref.length + 6) return d;
+    if (d.startsWith('0')) d = d.slice(1);
+    return d.length >= 7 ? pref + d : null;
+  }
+  return d.length >= 10 ? d : null;
+}
+
+function seguDatos() {
+  const hoyIso = hoy();
+  const cfg = seguConfig;
+  const porCli = new Map();
+  anaFilas().forEach(x => { if (!x.cliKey.startsWith('n:')) { if (!porCli.has(x.cliKey)) porCli.set(x.cliKey, []); porCli.get(x.cliKey).push(x); } });
+  const hace12 = seguSumarDias(hoyIso, -365);
+  return clientes.map(c => {
+    const filas = (porCli.get(c.id) || []).filter(x => x.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha));
+    const n = filas.length;
+    const primera = n ? filas[0].fecha : null, ultima = n ? filas[n - 1].fecha : null;
+    const dias = seguDias(ultima, hoyIso);
+    const total = filas.reduce((a, x) => a + x.total, 0);
+    const total12 = filas.filter(x => x.fecha >= hace12).reduce((a, x) => a + x.total, 0);
+    const saldo = filas.reduce((a, x) => a + pedSaldo(x.p), 0);
+    // Ciclo de compra: promedio de días entre pedidos (con 2 pedidos o más, en fechas distintas)
+    const fechas = [...new Set(filas.map(x => x.fecha))];
+    const ciclo = fechas.length >= 2 ? Math.round(seguDias(fechas[0], fechas[fechas.length - 1]) / (fechas.length - 1)) : null;
+    const lineasMonto = new Map();
+    filas.forEach(x => x.items.forEach(it => lineasMonto.set(it.linea, (lineasMonto.get(it.linea) || 0) + it.monto)));
+    const lineas = [...lineasMonto.entries()].filter(([l]) => l !== 'Sin línea').sort((a, b) => b[1] - a[1]).map(([l]) => l);
+    const estado = !n ? 'sin' : dias <= cfg.diasRiesgo ? 'activo' : dias <= cfg.diasDormido ? 'riesgo' : 'dormido';
+    const toca = ciclo && ciclo > 0 && dias >= ciclo && dias <= cfg.diasDormido;
+    const motivo = saldo > 0 ? 'saldo' : toca ? 'recompra' : estado === 'activo' ? null : estado;
+    const s = c.seguimiento || {};
+    const ultContacto = s.ultimoContacto || null;
+    const enPausa = (ultContacto && seguDias(ultContacto, hoyIso) < cfg.diasPausa) || (s.posponerHasta && s.posponerHasta > hoyIso);
+    return { c, filas, n, primera, ultima, dias, total, total12, saldo, ciclo, lineas, estado, motivo, toca, ultContacto, enPausa,
+      proxima: ciclo && ultima ? seguSumarDias(ultima, ciclo) : null,
+      wa: seguWaNumero(c.tel, c.pais) };
+  });
+}
+
+function seguTexto(d, clave) {
+  const tpl = seguConfig.plantillas[clave] || '';
+  const nombre = ((d.c.nombre || '').trim().split(/\s+/)[0]) || d.c.razon || '';
+  return tpl.replace(/\{nombre\}/g, nombre)
+    .replace(/\{linea\}/g, d.lineas[0] || 'nuestras líneas')
+    .replace(/\{ultima_compra\}/g, d.ultima ? fmtFecha(d.ultima) : '')
+    .replace(/\{saldo\}/g, money(d.saldo));
+}
+function seguPlantillaDe(d) {
+  return $('segu-plantilla').value || (d.motivo ? SEGU_MOTIVOS[d.motivo].plantilla : 'promo');
+}
+
+function renderSeguimiento() {
+  if (!$('segu-lista')) return;
+  const datos = seguDatos();
+  // Filtros de país, provincia y línea
+  const opciones = (id, valores, todos) => {
+    const sel = $(id), v = sel.value;
+    sel.innerHTML = `<option value="">${todos}</option>` + valores.map(x => `<option>${esc(x)}</option>`).join('');
+    sel.value = v;
+  };
+  const uniq = arr => [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+  opciones('segu-pais', uniq(clientes.map(c => c.pais)), 'Todos los países');
+  opciones('segu-prov', uniq(clientes.map(c => c.provincia)), 'Todas las provincias');
+  opciones('segu-linea', uniq(datos.flatMap(d => d.lineas)), 'Todas las líneas');
+
+  // KPIs
+  const cuenta = e => datos.filter(d => d.estado === e).length;
+  const saldoTotal = datos.reduce((a, d) => a + d.saldo, 0);
+  const conSaldo = datos.filter(d => d.saldo > 0).length;
+  $('segu-kpis').innerHTML = [
+    ['Activos', cuenta('activo'), 'compraron en los últimos ' + seguConfig.diasRiesgo + ' días'],
+    ['En riesgo', cuenta('riesgo'), seguConfig.diasRiesgo + ' a ' + seguConfig.diasDormido + ' días sin comprar'],
+    ['Dormidos', cuenta('dormido'), 'más de ' + seguConfig.diasDormido + ' días'],
+    ['Por cobrar', money(saldoTotal), conSaldo + (conSaldo === 1 ? ' cliente' : ' clientes')]
+  ].map(([l, v, sub]) => `<div class="metric"><div class="metric-label">${l}</div><div class="metric-value">${v}</div><div class="ana-delta">${sub}</div></div>`).join('');
+  const sinVincular = new Set(anaFilas().filter(x => x.cliKey.startsWith('n:')).map(x => x.cliKey)).size;
+  const sinTel = datos.filter(d => !d.wa).length;
+  $('segu-nota').innerHTML = [
+    sinVincular ? `${sinVincular} ${sinVincular === 1 ? 'nombre de pedido no coincide' : 'nombres de pedidos no coinciden'} con ningún cliente de la base, así que no ${sinVincular === 1 ? 'entra' : 'entran'} en el seguimiento.` : '',
+    sinTel ? `${sinTel} ${sinTel === 1 ? 'cliente no tiene' : 'clientes no tienen'} un teléfono que sirva para WhatsApp. Lo podés corregir en Clientes › Lista.` : ''
+  ].filter(Boolean).join(' ');
+
+  // Grupos
+  const enGrupo = (d, g) => g === 'todos' ? true : g === 'contactar' ? (d.motivo && !d.enPausa) : g === 'saldo' ? d.saldo > 0 : d.estado === g;
+  $('segu-grupos').innerHTML = SEGU_GRUPOS.map(([g, l]) =>
+    `<button class="ana-chip${seguGrupo === g ? ' active' : ''}" onclick="seguGrupo='${g}'; seguVerTodo=false; renderSeguimiento()">${l} (${datos.filter(d => enGrupo(d, g)).length})</button>`).join('');
+
+  const q = anaNorm($('segu-buscar').value);
+  const pais = $('segu-pais').value, prov = $('segu-prov').value, linea = $('segu-linea').value;
+  let lista = datos.filter(d => enGrupo(d, seguGrupo) &&
+    (!q || anaNorm(d.c.nombre).includes(q) || anaNorm(d.c.razon).includes(q) || anaNorm(d.c.localidad).includes(q)) &&
+    (!pais || d.c.pais === pais) && (!prov || d.c.provincia === prov) && (!linea || d.lineas.includes(linea)));
+  lista.sort(seguGrupo === 'contactar'
+    ? (a, b) => SEGU_MOTIVOS[a.motivo].prio - SEGU_MOTIVOS[b.motivo].prio || b.total12 - a.total12 || b.total - a.total
+    : (a, b) => b.total12 - a.total12 || b.total - a.total || (a.c.nombre || a.c.razon || '').localeCompare(b.c.nombre || b.c.razon || '', 'es'));
+  seguFilasActuales = lista;
+
+  if (!lista.length) {
+    $('segu-lista').innerHTML = `<div class="empty">${!clientes.length ? 'Sin clientes cargados' : seguGrupo === 'contactar' ? 'No hay nadie pendiente de contactar 🎉' : 'Ningún cliente en este grupo'}</div>`;
+    return;
+  }
+  const tope = 25;
+  $('segu-lista').innerHTML = (seguVerTodo ? lista : lista.slice(0, tope)).map(seguFila).join('') +
+    (lista.length > tope ? `<button class="btn btn-sm" style="width:100%;margin-top:8px" onclick="seguVerTodo=!seguVerTodo; renderSeguimiento()">${seguVerTodo ? 'Ver menos' : 'Ver los ' + lista.length}</button>` : '');
+}
+
+function seguFila(d) {
+  const c = d.c, est = SEGU_ESTADOS[d.estado];
+  const motivoTxt = {
+    saldo: `Debe <b>${money(d.saldo)}</b>`,
+    recompra: `Le toca reponer: suele comprar cada ${d.ciclo} días`,
+    riesgo: seguHace(d.dias).replace(/^h/, 'H') + ' que no compra',
+    dormido: seguHace(d.dias).replace(/^h/, 'H') + ' que no compra',
+    sin: 'Está cargado pero todavía no compró'
+  }[d.motivo] || '';
+  const partes = [
+    esc(cliUbicacion(c)),
+    d.n ? `última compra ${fmtFecha(d.ultima)} (${seguHace(d.dias)})` : '',
+    d.n ? `${d.n} ${d.n === 1 ? 'pedido' : 'pedidos'} · ${money(d.total12)} en 12 meses` : ''
+  ].filter(Boolean).join(' · ');
+  const texto = seguTexto(d, seguPlantillaDe(d));
+  const waBtn = d.wa
+    ? `<a class="btn btn-sm btn-wa" href="https://wa.me/${d.wa}?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener" title="Abre WhatsApp con el mensaje escrito. Lo mandás vos."><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>`
+    : `<button class="btn btn-sm btn-wa sin-tel" onclick="alert('Este cliente no tiene un teléfono válido para WhatsApp. Cargalo en Clientes › Lista con la característica, por ejemplo 11 2345 6789.')"><i class="ti ti-brand-whatsapp"></i> Sin teléfono</button>`;
+  const hist = (c.seguimiento && c.seguimiento.historial) || [];
+  return `
+  <div class="prod-row" style="flex-wrap:wrap">
+    <div style="flex:1;min-width:180px;cursor:pointer" onclick="toggle('segu-det-${c.id}')">
+      <div class="list-name"><span class="badge ${est.cls}" style="margin-right:6px">${est.label}</span>${esc(c.nombre || c.razon)}</div>
+      <div class="list-detail">${partes || '—'}</div>
+      ${motivoTxt ? `<div class="segu-motivo">${motivoTxt}${d.ultContacto ? ' · contactado ' + seguHace(seguDias(d.ultContacto, hoy())) : ''}</div>` : (d.ultContacto ? `<div class="segu-motivo">Contactado ${seguHace(seguDias(d.ultContacto, hoy()))}</div>` : '')}
+    </div>
+    <div class="segu-acciones">
+      ${waBtn}
+      <button class="btn btn-sm" onclick='seguMarcarContacto("${c.id}")' title="Anotar que ya le escribiste"><i class="ti ti-check"></i> Contactado</button>
+      <button class="btn btn-sm" onclick='seguPosponer("${c.id}")' title="Sacarlo de la lista por unos días"><i class="ti ti-clock-pause"></i></button>
+    </div>
+    <div id="segu-det-${c.id}" class="detalle-box" style="display:none;width:100%">
+      ${c.tel ? `<div>📞 ${esc(c.tel)}${d.wa ? '' : ' <span class="badge badge-warn">revisar para WhatsApp</span>'}</div>` : '<div>📞 Sin teléfono</div>'}
+      ${d.lineas.length ? `<div>🧱 Compra: ${d.lineas.slice(0, 4).map(esc).join(', ')}</div>` : ''}
+      ${d.ciclo ? `<div>🔁 Compra cada ${d.ciclo} días en promedio · próxima estimada ${fmtFecha(d.proxima)}</div>` : ''}
+      ${d.n ? `<div>💰 Total histórico ${money(d.total)} desde ${fmtFecha(d.primera)}</div>` : ''}
+      ${d.filas.slice(-5).reverse().map(x => `<div>· ${fmtFecha(x.fecha)} — pedido ${esc(x.p.numero != null ? '#' + x.p.numero : '')} ${money(x.total)}${pedSaldo(x.p) > 0 ? ' <span class="badge badge-warn">saldo ' + money(pedSaldo(x.p)) + '</span>' : ''}</div>`).join('')}
+      ${c.seguimiento && c.seguimiento.posponerHasta && c.seguimiento.posponerHasta > hoy() ? `<div>⏸ Pospuesto hasta el ${fmtFecha(c.seguimiento.posponerHasta)}</div>` : ''}
+      ${hist.length ? `<div class="segu-hist"><b>Contactos</b>${hist.slice(-5).reverse().map(h => `<div>${fmtFecha(h.fecha)}${h.motivo ? ' · ' + esc(h.motivo) : ''}${h.nota ? ' — ' + esc(h.nota) : ''}</div>`).join('')}</div>` : ''}
+      <div class="ana-nota" style="margin-top:6px">Mensaje que se abre en WhatsApp:<br>${esc(texto)}</div>
+    </div>
+  </div>`;
+}
+
+async function seguMarcarContacto(id) {
+  const c = cliById(id); if (!c) return;
+  const d = seguDatos().find(x => x.c.id === id);
+  const nota = prompt('Contacto con ' + (c.nombre || c.razon) + '.\nNota (opcional), por ejemplo "pide presupuesto" o "paga el viernes":', '');
+  if (nota === null) return;
+  const reg = { fecha: hoy(), motivo: d && d.motivo ? { saldo: 'saldo', recompra: 'reponer', riesgo: 'en riesgo', dormido: 'reactivar', sin: 'primera compra' }[d.motivo] : '', nota: nota.trim() };
+  await db.collection('clientes').doc(id).update({
+    'seguimiento.ultimoContacto': reg.fecha,
+    'seguimiento.posponerHasta': firebase.firestore.FieldValue.delete(),
+    'seguimiento.historial': firebase.firestore.FieldValue.arrayUnion(reg)
+  });
+}
+async function seguPosponer(id) {
+  const c = cliById(id); if (!c) return;
+  const r = prompt('¿Cuántos días querés sacar a ' + (c.nombre || c.razon) + ' de la lista?', '30');
+  if (r === null) return;
+  const n = parseInt(r, 10);
+  if (!(n > 0)) return alert('Ingresá un número de días.');
+  await db.collection('clientes').doc(id).update({ 'seguimiento.posponerHasta': seguSumarDias(hoy(), n) });
+}
+function seguCopiarLista() {
+  if (!seguFilasActuales.length) return alert('No hay clientes en esta lista.');
+  const txt = seguFilasActuales.map(d => [d.c.nombre || d.c.razon, d.wa ? '+' + d.wa : (d.c.tel || 'sin teléfono')].join('\t')).join('\n');
+  const ok = () => alert('Copiados ' + seguFilasActuales.length + ' clientes (nombre y teléfono). Pegalos en una planilla o usalos para armar una lista de difusión en WhatsApp Business.');
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, () => prompt('Copiá la lista:', txt));
+  else prompt('Copiá la lista:', txt);
+}
+function seguCargarForm() {
+  if (!$('segu-tpl-saldo')) return;
+  ['saldo', 'recompra', 'reactivar', 'promo'].forEach(k => $('segu-tpl-' + k).value = seguConfig.plantillas[k] || '');
+  $('segu-dias-riesgo').value = seguConfig.diasRiesgo;
+  $('segu-dias-dormido').value = seguConfig.diasDormido;
+}
+async function seguGuardarConfig() {
+  const riesgo = parseInt($('segu-dias-riesgo').value, 10), dormido = parseInt($('segu-dias-dormido').value, 10);
+  if (!(riesgo > 0) || !(dormido > riesgo)) return alert('Los días de "dormido" tienen que ser más que los de "en riesgo".');
+  const plantillas = {};
+  ['saldo', 'recompra', 'reactivar', 'promo'].forEach(k => plantillas[k] = $('segu-tpl-' + k).value.trim());
+  await db.collection('config').doc('seguimiento').set({ plantillas, diasRiesgo: riesgo, diasDormido: dormido }, { merge: true });
+  alert('Mensajes guardados ✔');
+}
+function seguRestaurarConfig() {
+  ['saldo', 'recompra', 'reactivar', 'promo'].forEach(k => $('segu-tpl-' + k).value = SEGU_DEFAULT.plantillas[k]);
+  $('segu-dias-riesgo').value = SEGU_DEFAULT.diasRiesgo;
+  $('segu-dias-dormido').value = SEGU_DEFAULT.diasDormido;
 }
 
 // ── Integración con Pedidos ──
