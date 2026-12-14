@@ -143,7 +143,8 @@ exports.mailSaldos = onSchedule(
     const user = GMAIL_USER.value();
     const transporter = nodemailer.createTransport({
       service: "gmail",
-      auth: { user, pass: GMAIL_APP_PASSWORD.value() },
+      // La contraseña de aplicación se muestra con espacios ("abcd efgh ..."): se los sacamos
+      auth: { user: user.trim(), pass: GMAIL_APP_PASSWORD.value().replace(/\s+/g, "") },
     });
     await transporter.sendMail({ from: `Modelar Moldes <${user}>`, to: user, subject: ASUNTO, text: texto, html });
     console.log(`Mail enviado: ${resumen.filas.length} clientes, ${money(resumen.total)}`);
