@@ -382,6 +382,9 @@
     <div id="sub-ped-historial" class="sub-section">
       <div class="card">
         <div class="card-header"><div class="card-title">Pedidos</div><span class="badge" id="ped-hist-count"></span></div>
+        <div class="ana-chips" id="ped-hist-filtros" style="margin-bottom:8px"></div>
+        <input id="ped-hist-buscar" placeholder="🔍 Buscar cliente o remito…" oninput="renderHistorial()" style="margin-bottom:10px" />
+        <div id="ped-hist-resumen" style="display:none;margin-bottom:10px;font-size:14px"></div>
         <div id="ped-hist-lista"><div class="empty">Sin pedidos todavía</div></div>
       </div>
     </div>
@@ -1903,9 +1906,28 @@ function pedPagoBadge(p) {
   if (saldo <= 0) return '<span class="badge badge-ok">Pagado</span>';
   return `<span class="badge badge-pend">Saldo ${money(saldo)}</span>`;
 }
+// Filtros del historial: por estado de cobro y buscador (cliente o remito)
+let histFiltro = 'todos';
+const HIST_FILTROS = [
+  ['todos', 'Todos', () => true],
+  ['cobrar', 'Por cobrar', p => p.estado !== 'anulado' && pedSaldo(p) > 0],
+  ['pagados', 'Pagados', p => p.estado !== 'anulado' && pedSaldo(p) <= 0],
+];
+function histNorm(s) { return String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(); }
 function renderHistorial() {
-  $('ped-hist-count').textContent = pedidos.length + ' pedidos';
-  $('ped-hist-lista').innerHTML = pedidos.length ? pedidos.map(p => `
+  const q = histNorm(($('ped-hist-buscar') || {}).value).trim();
+  const coincide = p => !q || histNorm([p.cliente, remitoNum(p.numero), p.numero, p.clienteNumero ? cliNumFmt(p.clienteNumero) : ''].join(' ')).includes(q);
+  const buscados = pedidos.filter(coincide);
+  $('ped-hist-filtros').innerHTML = HIST_FILTROS.map(([k, n, f]) =>
+    `<button class="ana-chip${histFiltro === k ? ' active' : ''}" onclick="histFiltro='${k}'; renderHistorial()">${n} (${buscados.filter(f).length})</button>`).join('');
+  const lista = buscados.filter(HIST_FILTROS.find(x => x[0] === histFiltro)[2]);
+  $('ped-hist-count').textContent = lista.length === pedidos.length ? pedidos.length + ' pedidos' : lista.length + ' de ' + pedidos.length + ' pedidos';
+  const res = $('ped-hist-resumen');
+  if (histFiltro === 'cobrar' && lista.length) {
+    res.style.display = '';
+    res.innerHTML = `Saldo por cobrar de estos pedidos: <b style="color:#dc2626">${money(lista.reduce((a, p) => a + pedSaldo(p), 0))}</b>`;
+  } else res.style.display = 'none';
+  $('ped-hist-lista').innerHTML = lista.length ? lista.map(p => `
     <div class="prod-row" style="flex-wrap:wrap">
       <div style="flex:1;min-width:150px;cursor:pointer" onclick="toggle('ped-det-${p.id}')">
         <div class="list-name">${p.clienteNumero ? '<span class="badge" style="margin-right:4px">' + cliNumFmt(p.clienteNumero) + '</span>' : ''}${esc(p.cliente)} ${p.moneda === 'USD' ? '<span class="badge badge-pend">U$S</span>' : ''} ${p.estado === 'anulado' ? '<span class="badge badge-anulado">Anulado</span>' : ''} ${p.estado !== 'anulado' && !p.stockDescontado ? '<span class="badge badge-warn">Sin descontar stock</span>' : ''} ${pedPagoBadge(p)}</div>
@@ -1934,7 +1956,7 @@ function renderHistorial() {
           <span>· Saldo por cobrar: <b style="color:${pedSaldo(p) > 0 ? '#dc2626' : '#15803d'}">${money(pedSaldo(p))}</b>${p.cobradoFecha ? ' · último cobro ' + fmtFecha(p.cobradoFecha) : ''}</span>
         </div>` : ''}
       </div>
-    </div>`).join('') : '<div class="empty">Sin pedidos todavía</div>';
+    </div>`).join('') : `<div class="empty">${pedidos.length ? 'No hay pedidos con este filtro' : 'Sin pedidos todavía'}</div>`;
 }
 function reimprimirPedido(id) {
   const p = pedidos.find(x => x.id === id);
